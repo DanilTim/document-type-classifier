@@ -17,7 +17,7 @@ import java.util.concurrent.TimeUnit
 object YandexOCR {
 
     private const val TAG = "YandexOCR"
-    private const val API_URL = "https://ocr.api.cloud.yandex.net/ocr/v1/recognizeText"
+    private const val API_URL = ""
     private const val API_KEY = ""
 
     private val client = OkHttpClient.Builder()
