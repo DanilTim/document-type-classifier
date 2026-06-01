@@ -1,0 +1,571 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F0F4F8"
+    tools:context=".ui.MainActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- ===== ЗАГОЛОВОК ===== -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="4dp"
+            app:cardBackgroundColor="#1565C0"
+            android:layout_marginBottom="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp"
+                android:gravity="center">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🪪"
+                    android:textSize="40sp"
+                    android:layout_marginBottom="8dp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Классификатор документов"
+                    android:textColor="#FFFFFF"
+                    android:textSize="20sp"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="TensorFlow Lite + Yandex OCR"
+                    android:textColor="#90CAF9"
+                    android:textSize="13sp" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ===== КНОПКИ ВВОДА ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <Button
+                android:id="@+id/btnCamera"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:text="📷 Камера"
+                android:textSize="15sp"
+                android:backgroundTint="#1565C0"
+                style="@style/Widget.MaterialComponents.Button"
+                app:cornerRadius="28dp"/>
+
+            <Button
+                android:id="@+id/btnGallery"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:text="🖼 Галерея"
+                android:textSize="15sp"
+                android:backgroundTint="#0D47A1"
+                style="@style/Widget.MaterialComponents.Button"
+                app:cornerRadius="28dp"/>
+
+        </LinearLayout>
+
+        <!-- ===== ФОТО ДОКУМЕНТА ===== -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="4dp"
+            android:layout_marginBottom="16dp"
+            android:visibility="gone"
+            android:id="@+id/cardDocImage">
+
+            <ImageView
+                android:id="@+id/ivDocument"
+                android:layout_width="match_parent"
+                android:layout_height="220dp"
+                android:scaleType="centerCrop"
+                android:visibility="gone"
+                tools:visibility="visible"
+                tools:src="@android:drawable/ic_menu_gallery"/>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ===== ПРИВЕТСТВИЕ ===== -->
+        <LinearLayout
+            android:id="@+id/panelWelcome"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="32dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Сфотографируйте или выберите\nдокумент из галереи"
+                android:textSize="16sp"
+                android:textColor="#5C7099"
+                android:gravity="center"
+                android:lineSpacingExtra="6dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="Поддерживаемые типы:\n🪪 Паспорт РФ\n✈️ Загранпаспорт\n👶 Свидетельство о рождении\n💳 СНИЛС\n📋 ИНН"
+                android:textSize="14sp"
+                android:textColor="#7890B0"
+                android:lineSpacingExtra="4dp"
+                android:gravity="center"/>
+
+        </LinearLayout>
+
+        <!-- ===== ЗАГРУЗКА ===== -->
+        <LinearLayout
+            android:id="@+id/panelLoading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="24dp"
+            android:visibility="gone">
+
+            <ProgressBar
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:indeterminate="true"
+                android:indeterminateTint="#1565C0"/>
+
+            <TextView
+                android:id="@+id/tvLoadingMessage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:textSize="15sp"
+                android:textColor="#1565C0"
+                android:gravity="center"
+                tools:text="🔍 Анализ документа..."/>
+
+            <ProgressBar
+                android:id="@+id/progressBar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:max="100"
+                android:progress="0"
+                android:visibility="gone"
+                style="@style/Widget.AppCompat.ProgressBar.Horizontal"/>
+
+        </LinearLayout>
+
+        <!-- ===== РЕЗУЛЬТАТ ===== -->
+        <LinearLayout
+            android:id="@+id/panelResult"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <!-- Лучший результат -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardBestResult"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="6dp"
+                app:strokeWidth="3dp"
+                app:strokeColor="#4CAF50"
+                android:layout_marginBottom="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="РЕЗУЛЬТАТ КЛАССИФИКАЦИИ"
+                        android:textSize="11sp"
+                        android:textColor="#888888"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.1"
+                        android:layout_marginBottom="8dp"/>
+
+                    <TextView
+                        android:id="@+id/tvBestDocType"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textSize="26sp"
+                        android:textStyle="bold"
+                        android:textColor="#1A1A2E"
+                        tools:text="🪪 Паспорт РФ"/>
+
+                    <TextView
+                        android:id="@+id/tvBestDescription"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textSize="14sp"
+                        android:textColor="#666666"
+                        android:layout_marginTop="4dp"
+                        tools:text="Внутренний паспорт гражданина РФ"/>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginTop="12dp">
+
+                        <TextView
+                            android:id="@+id/tvBestConfidence"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textSize="42sp"
+                            android:textStyle="bold"
+                            android:textColor="#4CAF50"
+                            tools:text="87%"/>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:layout_marginStart="12dp">
+
+                            <TextView
+                                android:id="@+id/tvConfidenceLabel"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textSize="14sp"
+                                android:textColor="#444444"
+                                tools:text="Высокая уверенность"/>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="уверенность модели"
+                                android:textSize="12sp"
+                                android:textColor="#999999"/>
+
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Топ-3 -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="3dp"
+                android:layout_marginBottom="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="ТОП-3 КАНДИДАТА"
+                        android:textSize="11sp"
+                        android:textColor="#888888"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.1"
+                        android:layout_marginBottom="12dp"/>
+
+                    <!-- Ранг 1 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="10dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="🥇"
+                            android:textSize="18sp"
+                            android:layout_marginEnd="8dp"/>
+
+                        <TextView
+                            android:id="@+id/tvRank1Type"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:textSize="15sp"
+                            android:textColor="#1A1A1A"
+                            android:textStyle="bold"
+                            tools:text="🪪 Паспорт РФ"/>
+
+                        <TextView
+                            android:id="@+id/tvRank1Conf"
+                            android:layout_width="48dp"
+                            android:layout_height="wrap_content"
+                            android:textSize="15sp"
+                            android:textColor="#1565C0"
+                            android:textStyle="bold"
+                            android:gravity="end"
+                            android:layout_marginStart="8dp"
+                            tools:text="87%"/>
+
+                    </LinearLayout>
+
+                    <ProgressBar
+                        android:id="@+id/progressRank1"
+                        android:layout_width="match_parent"
+                        android:layout_height="8dp"
+                        android:layout_marginBottom="12dp"
+                        android:max="100"
+                        android:progress="87"
+                        android:progressTint="#1565C0"
+                        style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+                        tools:progress="87"/>
+
+                    <!-- Ранг 2 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="10dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="🥈"
+                            android:textSize="18sp"
+                            android:layout_marginEnd="8dp"/>
+
+                        <TextView
+                            android:id="@+id/tvRank2Type"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:textSize="14sp"
+                            android:textColor="#444444"
+                            tools:text="✈️ Загранпаспорт"/>
+
+                        <TextView
+                            android:id="@+id/tvRank2Conf"
+                            android:layout_width="48dp"
+                            android:layout_height="wrap_content"
+                            android:textSize="14sp"
+                            android:textColor="#666666"
+                            android:gravity="end"
+                            android:layout_marginStart="8dp"
+                            tools:text="8%"/>
+
+                    </LinearLayout>
+
+                    <ProgressBar
+                        android:id="@+id/progressRank2"
+                        android:layout_width="match_parent"
+                        android:layout_height="6dp"
+                        android:layout_marginBottom="12dp"
+                        android:max="100"
+                        android:progressTint="#90CAF9"
+                        style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+                        tools:progress="8"/>
+
+                    <!-- Ранг 3 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="10dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="🥉"
+                            android:textSize="18sp"
+                            android:layout_marginEnd="8dp"/>
+
+                        <TextView
+                            android:id="@+id/tvRank3Type"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:textSize="14sp"
+                            android:textColor="#888888"
+                            tools:text="💳 СНИЛС"/>
+
+                        <TextView
+                            android:id="@+id/tvRank3Conf"
+                            android:layout_width="48dp"
+                            android:layout_height="wrap_content"
+                            android:textSize="14sp"
+                            android:textColor="#AAAAAA"
+                            android:gravity="end"
+                            android:layout_marginStart="8dp"
+                            tools:text="3%"/>
+
+                    </LinearLayout>
+
+                    <ProgressBar
+                        android:id="@+id/progressRank3"
+                        android:layout_width="match_parent"
+                        android:layout_height="6dp"
+                        android:max="100"
+                        android:progressTint="#BBDEFB"
+                        style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+                        tools:progress="3"/>
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- OCR Текст -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardOcrText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="2dp"
+                android:layout_marginBottom="12dp"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="📝 РАСПОЗНАННЫЙ ТЕКСТ (ML Kit OCR)"
+                        android:textSize="11sp"
+                        android:textColor="#888888"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.1"
+                        android:layout_marginBottom="8dp"/>
+
+                    <TextView
+                        android:id="@+id/tvOcrText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textSize="12sp"
+                        android:textColor="#333333"
+                        android:fontFamily="monospace"
+                        android:lineSpacingExtra="4dp"
+                        android:background="#F8F9FA"
+                        android:padding="10dp"
+                        tools:text="РОССИЙСКАЯ ФЕДЕРАЦИЯ\nПАСПОРТ\n..."/>
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Предупреждение низкой уверенности -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/tvLowConfidenceWarning"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="10dp"
+                app:cardBackgroundColor="#FFF3E0"
+                app:strokeColor="#FF9800"
+                app:strokeWidth="1dp"
+                android:layout_marginBottom="12dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="⚠️ Уверенность низкая. Попробуйте сфотографировать документ более чётко при хорошем освещении."
+                    android:textSize="13sp"
+                    android:textColor="#E65100"
+                    android:padding="14dp"/>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Метаданные -->
+            <TextView
+                android:id="@+id/tvMetadata"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="11sp"
+                android:textColor="#AAAAAA"
+                android:gravity="center"
+                android:layout_marginBottom="8dp"
+                tools:text="⏱ 243 мс  |  📐 3024×4032  |  🧠 TFLite + ML Kit OCR"/>
+
+            <!-- Кнопка повтора -->
+            <Button
+                android:id="@+id/btnRetry"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="🔄 Другой документ"
+                android:textSize="15sp"
+                android:backgroundTint="#1565C0"
+                android:layout_marginBottom="8dp"
+                android:visibility="gone"
+                style="@style/Widget.MaterialComponents.Button"
+                app:cornerRadius="26dp"/>
+
+        </LinearLayout>
+
+        <!-- ===== ОШИБКА ===== -->
+        <LinearLayout
+            android:id="@+id/panelError"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="24dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="❌"
+                android:textSize="48sp"
+                android:layout_marginBottom="12dp"/>
+
+            <TextView
+                android:id="@+id/tvErrorMessage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="14sp"
+                android:textColor="#F44336"
+                android:gravity="center"
+                tools:text="Ошибка загрузки модели"/>
+
+            <Button
+                android:id="@+id/btnRetryModel"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_marginTop="16dp"
+                android:text="🔄 Повторить"
+                android:backgroundTint="#F44336"
+                style="@style/Widget.MaterialComponents.Button"
+                app:cornerRadius="24dp"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
